@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The World of Mayi ❤️ – A Birthday Experience</title>
+<meta name="claude:search" content="An animated birthday experience in seven chapters: a concert, a teddy catching game, a cake, an award machine, message stars, a letter and a gift. Pastel stage style.">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3e8ff;--card:#fff;--ink:#3d2460;--pink:#ff7eb6;--gold:#ffc94a;--blue:#a9d8ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#241540;--card:#372359;--ink:#f8efff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#241540;--card:#372359;--ink:#f8efff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Nunito,sans-serif;text-align:center;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2{font-family:Chewy,cursive;font-weight:400;line-height:1.15;margin:.3em 0}h1{font-size:2.4rem}h2{font-size:1.9rem}
+main{max-width:640px;margin:auto;padding:12px 16px 90px}section{display:none}section.on{display:block;animation:in .6s}
+@keyframes in{from{opacity:0;transform:scale(.94)}}
+button{font:800 1rem Nunito,sans-serif;border:0;border-radius:99px;padding:11px 20px;margin:5px;background:var(--pink);color:#2b1045;cursor:pointer;box-shadow:0 4px 0 #b8437a}
+button:active{transform:translateY(3px);box-shadow:none}.box{background:var(--card);border-radius:24px;padding:18px;margin:12px 0}
+.big{font-size:5rem;line-height:1.2}.dance span{display:inline-block;font-size:3.2rem}.go span{animation:bop .5s infinite alternate}.go span:nth-child(even){animation-delay:.25s}
+@keyframes bop{to{transform:translateY(-16px) rotate(12deg)}}
+.stage{position:relative;overflow:hidden;background:#2c1555;color:#fff;border-radius:24px;padding:20px 30px;border-top:14px solid var(--gold)}
+.stage:before,.stage:after{content:"";position:absolute;top:0;bottom:0;width:26px;background:repeating-linear-gradient(90deg,#c2306f 0 8px,#e8558f 8px 14px)}.stage:before{left:0}.stage:after{right:0}
+.light{position:absolute;top:-20px;left:45%;width:70px;height:120%;background:linear-gradient(#ffe98a66,transparent);transform-origin:top;animation:swing 3s ease-in-out infinite alternate;pointer-events:none}
+@keyframes swing{from{transform:rotate(30deg)}to{transform:rotate(-30deg)}}
+.lyric{opacity:.45;transition:.3s}.lyric.now{opacity:1;color:var(--gold);transform:scale(1.15)}
+#field{position:relative;height:340px;touch-action:manipulation}#teddy{position:absolute;font-size:3.4rem;background:none;box-shadow:none;padding:0;display:none}#teddy.gold{filter:drop-shadow(0 0 12px gold) sepia(1) saturate(5)}
+.candles{font-size:2rem}.cake{display:inline-block;background:linear-gradient(#ffc1da 35%,#c9a7ff 35%);color:#3d2460;border-radius:20px 20px 10px 10px;padding:30px 50px;font:2rem Chewy}
+.shake{animation:shake .15s 10}@keyframes shake{50%{transform:translateX(8px) rotate(3deg)}}
+.star{font-size:2.6rem;background:none;box-shadow:none;animation:bop 1.4s infinite alternate;filter:drop-shadow(0 0 10px gold);padding:4px}.star.seen{filter:none;opacity:.55}
+#letter{text-align:left;white-space:pre-wrap;background:#fffaf0;color:#3d2460;min-height:200px}
+input,textarea{width:100%;font:inherit;border-radius:12px;padding:8px;margin:4px 0;border:2px solid var(--pink)}textarea{height:200px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}nav button{padding:8px 14px}
+#dots i{display:inline-block;width:12px;height:12px;border-radius:9px;background:var(--blue);margin:0 3px}#dots i.on{background:var(--pink);width:28px}
+.fx{position:fixed;top:-30px;pointer-events:none;z-index:9;animation:fall 3.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(500deg)}}
+.up{top:auto;bottom:-60px;font-size:2.5rem;animation:rise 4s forwards}@keyframes rise{to{transform:translateY(-120vh)}}
+#load{position:fixed;inset:0;background:var(--bg);z-index:20;display:grid;place-content:center}
+#dark{position:fixed;inset:0;background:#000b;opacity:0;pointer-events:none;transition:.6s;z-index:4}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}.fx{display:none}}
+</style></head><body>
+<div id="load"><div class="big go dance"><span>🧸</span></div>Fluffing the teddies…</div><div id="dark"></div>
+<main>
+<h1 id="title">The World of Mayi ❤️</h1><div id="dots"></div>
+
+<section><div class="stage"><div class="light"></div><h2>The Mayi Birthday Live Show!</h2><div class="box" style="background:var(--gold);color:#2b1045">🎈 HAPPY BIRTHDAY <b class="nm"></b> 🎈</div>
+<div id="intro"></div><div class="dance" id="crew"><span>🐻</span><span>🐰</span><span>🎤</span><span>🐱</span><span>🐼</span></div>
+<div id="lyrics"></div><p id="outro"></p></div>
+<button id="start">Start the celebration 🎉</button><br><button id="play">Play</button><button id="pause">Pause</button><button id="replay">Replay</button><button id="mute">Mute</button><button id="skip">Skip</button>
+<p><label>Use your own song (MP3): <input type="file" id="mp3" accept="audio/*"></label></p><audio id="song"></audio></section>
+
+<section><h2>Teddy catching game 🧸</h2><p>⏱ <b id="time">30</b>s · Score <b id="score">0</b></p><div class="box" id="field"><button id="teddy">🧸</button><div id="msg">Catch them. Golden teddies are worth 5.</div></div><button id="game">Start game</button></section>
+
+<section><h2>Birthday cake challenge 🎂</h2><div class="candles" id="candles">🕯️🕯️🕯️🕯️🕯️</div><div class="cake nm"></div><p id="wish"></p><button id="blow">Blow the candles!</button><button id="relight">Relight</button></section>
+
+<section><h2>The Official Mayi Personality Generator</h2><div class="box" id="machine"><div class="big">🤖</div><div id="award">Awaiting one very dramatic human.</div></div><button id="gen">Generate my award</button></section>
+
+<section><h2 id="rtitle">Five reasons why Mayi is special 💗</h2><div id="stars"></div><div class="box" id="reason">Tap a star.</div><button id="hide">Hide them again</button></section>
+
+<section><h2>The secret letter 💌</h2><p>Enough of the madness. There’s something I genuinely want to tell you…</p><div class="big" id="env">💌</div><button id="open">Open your letter</button><button id="full">Skip typing</button><div class="box" id="letter" hidden></div>
+<details><summary>Edit the letter (saves in this browser)</summary><textarea id="edit"></textarea><button id="save">Save letter</button><button id="reset">Reset</button><p id="saved"></p></details></section>
+
+<section><h2>The final surprise 🎁</h2><p>Mayi, there’s one last surprise waiting for you…</p><button class="big" id="gift" style="background:none;box-shadow:none" aria-label="Open the gift">🎁</button><div class="box" id="final" hidden></div><button id="again">Experience it again</button></section>
+</main>
+<nav><button id="prev">Back</button><button id="music">🎵 Music off</button><button id="next">Next</button></nav>
+<script>
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const C={
+name:"MAYI",
+audio:"",   // optional: data: URI of your own song
+intro:["LADIES AND GENTLEMEN!","THE MOST IMPORTANT EVENT OF THE YEAR HAS ARRIVED!","PLEASE WELCOME OUR BIRTHDAY STAR... MAYIIII!"],
+lyrics:["Happy birthday to you","Happy birthday to you","Happy birthday dear Mayi","Happy birthday to you"],
+outro:"HOPE YOU ENJOYED YOUR PRIVATE CONCERT, MAYI! 😂❤️",
+scores:["MAYI! Even the teddies are bullying you! 😂","Not bad, birthday queen!","Professional teddy hunter detected!","LEGENDARY! THE TEDDIES HAVE SURRENDERED!"],
+wish:"May every little wish in your heart find its way to reality. ❤️",
+awards:[["CEO of Overthinking","Holds board meetings at 3 a.m. about one text."],["Queen of Unlimited Drama","No refills needed. The supply is endless."],["Professional Food Hunter","Can detect snacks through walls."],["Certified Lazy Legend","Would win a race if it could be done lying down."],["World’s Cutest Trouble Maker","Guilty, but too cute to charge."],["Chief Happiness Officer","Improves any room just by walking in."]],
+reasons:[["My favourite human","Among billions of people, I’m genuinely lucky to have someone like you in my life."],["One in a million","You’re not perfect, and that’s exactly what makes you perfectly YOU. There’s nobody quite like you."],["Memory maker","Even the most random conversations and silly moments become memories worth keeping when they’re with you."],["Simply because you’re Mayi","I could write a thousand reasons, but at the end of the day, you don’t need a reason to be special. You just are. Never forget that."],["A saru in my life","You are the one who showed me what genuine love truly feels like."]],
+/* YOUR LETTER: a blank line between paragraphs */
+letter:`Dear Mayi,
+
+HAHA! Idu full Claude use maadi madiddu. 😂
+I just wanted to make you smile, ashte. Ivaaga matter-ge bandbidanaaaaa...
+
+HAPPY BIRTHDAY, MAYIIII! ❤️
+
+Matte en samachara? Anthu nan ilde 2nd birthday madkothidya? 😂
+
+Naan jaasthi enu drag madlikke hogalla. Naavu dina "Good morning, Mayii", "Good morning, Magu" anta day start maadthidvi. We were like one soul in two bodies. Still, when I think about our memories, I keep wondering why we had to drift apart. Even now, I regret that one day when I just stayed silent, thinking that my Mayi would always be there with me.
+
+This day is also very special to me. Nin birthday-ginta jaasthi naanu celebrate maado dina idu. Ninna yavattigu alisabaaradu anno onde aase.
+
+My girl always wanted to be strong, no matter what came her way. She wanted to face everything fearlessly. Ninge ondu churu novu aadru, nanage adu 10 times jaasthi aagatte.
+
+The day I made you scared, the day I made you shiver... I felt so cruel myself. I felt extremely guilty, thinking, "Adu nanna inda ishtella aaytalla" anta. Avattinda ivattige hatthira hatthira 2 years aagtha bandide.
+
+I deserve this, Mayi.
+
+Mayiiiiiiiii, ninna Magu yaavattidru ninnavane. Feel free to come back. Ene kashta-sukha idru, ninna Magu hatra helko. Good or bad, your Magu will always stand beside you.
+
+Aythaaaa?????
+
+Enjoy your day, enjoy your month, and enjoy your year, kanda! ❤️
+
+Much love.`,
+final:"HAPPY BIRTHDAY, MAYIIII! ❤️\n\nYou deserve all the happiness, laughter and beautiful things this world has to offer.\n\nNever stop smiling.\nNever stop being yourself.\n\nAnd remember, you’re stuck with this friendship. No refunds, no cancellations! 😂❤️",
+random:["Psst… you look suspiciously birthday-ish.","A teddy says hi.","Cake calories don’t count today.","You found a secret: unlimited drama pass 🎟️"]};
+/* ===== END OF CONTENT ===== */
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll('section')],pick=a=>a[Math.random()*a.length|0];
+let page=0,ac,bg,timers=[],typing;
+const later=(f,t)=>timers.push(setTimeout(f,t));
+document.querySelectorAll('.nm').forEach(e=>e.textContent=C.name);
+function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();return ac}
+function beep(f,d=.12,v=.12){const a=ctx(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}
+function fx(up){for(let i=0;i<(up?12:45);i++){const e=document.createElement('span');e.className='fx'+(up?' up':'');e.textContent=up?'🎈':pick(['🎉','✨','💖','⭐','🎊']);e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()+'s';document.body.append(e);setTimeout(()=>e.remove(),5500)}}
+/* Happy Birthday melody rendered to a real WAV file */
+function wav(){const r=8000,N=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];let p=[];for(const[f,b]of N){const n=b*r*.5|0;for(let i=0;i<n;i++){const t=i/r,e=Math.min(1,i/80,(n-i)/600);p.push(128+e*(45*Math.sin(6.283*f*t)+12*Math.sin(12.566*f*t))|0)}}
+const h=new DataView(new ArrayBuffer(44)),w=(o,s)=>[...s].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt()));w(0,'RIFF');h.setUint32(4,36+p.length,true);w(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,r,true);h.setUint32(28,r,true);h.setUint16(32,1,true);h.setUint16(34,8,true);w(36,'data');h.setUint32(40,p.length,true);
+let s='';for(const x of [...new Uint8Array(h.buffer),...p])s+=String.fromCharCode(x);return'data:audio/wav;base64,'+btoa(s)}
+const song=$('song');song.src=C.audio||wav();
+/* soft background music */
+function music(on){clearInterval(bg);bg=0;if(on){let i=0;bg=setInterval(()=>beep([262,330,392,523,392,330][i++%6],1.2,.04),600)}$('music').textContent=on?'🎵 Music on':'🎵 Music off'}
+$('music').onclick=()=>{const on=!bg;if(on)song.pause();music(on)};
+/* concert */
+song.onplay=()=>{music(false);$('crew').classList.add('go');$('outro').textContent=''};
+song.onpause=()=>$('crew').classList.remove('go');
+C.lyrics.forEach(t=>{const p=document.createElement('p');p.className='lyric';p.textContent=t;$('lyrics').append(p)});
+const L=[...document.querySelectorAll('.lyric')];
+song.ontimeupdate=()=>{const n=Math.min(3,song.currentTime/(song.duration||13)*4|0);L.forEach((e,i)=>e.classList.toggle('now',i==n));if(!song.paused&&Math.random()<.5){beepless()}};
+function beepless(){const e=document.createElement('span');e.className='fx up';e.textContent=pick(['🎵','🎶']);e.style.left=Math.random()*95+'vw';document.body.append(e);setTimeout(()=>e.remove(),4000)}
+function finale(){song.pause();$('outro').textContent=C.outro;fx()}
+song.onended=finale;$('skip').onclick=finale;
+const play=()=>song.play().catch(()=>$('outro').textContent='Tap Play to hear the song.');
+$('play').onclick=play;$('pause').onclick=()=>song.pause();$('replay').onclick=$('start').onclick=()=>{song.currentTime=0;play()};
+$('mute').onclick=e=>{song.muted=!song.muted;e.target.textContent=song.muted?'Unmute':'Mute'};
+$('mp3').onchange=e=>{const f=e.target.files[0];if(f){const r=new FileReader;r.onload=()=>song.src=r.result;r.readAsDataURL(f)}};
+C.intro.forEach((t,i)=>setTimeout(()=>{const p=document.createElement('b');p.style.display='block';p.textContent=t;$('intro').append(p)},1200+i*1200));
+/* teddy game */
+const T=$('teddy');let score=0,left=0,clock,hop;
+function move(){const gold=Math.random()<.12;T.className=gold?'gold':'';T.textContent=pick(['🧸','🧸😜','🧸😴','🧸😳']);T.style.display='block';T.style.left=Math.random()*70+'%';T.style.top=Math.random()*75+'%';clearTimeout(hop);hop=setTimeout(move,500+left*25)}
+function stop(){clearInterval(clock);clearTimeout(hop);T.style.display='none';left=0}
+$('game').onclick=()=>{stop();score=0;left=30;$('score').textContent=0;$('time').textContent=30;$('msg').textContent='';move();clock=setInterval(()=>{$('time').textContent=--left;if(!left){stop();$('msg').textContent=C.scores[score<6?0:score<16?1:score<26?2:3];$('game').textContent='Play again';fx()}},1000)};
+T.onpointerdown=T.onclick=e=>{if(e.type=='click'&&e.detail)return;if(!left)return;score+=T.className?5:1;$('score').textContent=score;beep(T.className?988:660);move()};
+/* cake */
+$('blow').onclick=()=>{$('candles').textContent='💨💨💨💨💨';$('dark').style.opacity=1;later(()=>{$('dark').style.opacity=0;$('wish').textContent=C.wish;fx();fx(true);music(false);song.currentTime=0;song.play().catch(()=>{})},1200)};
+$('relight').onclick=()=>{$('candles').textContent='🕯️🕯️🕯️🕯️🕯️';$('wish').textContent=''};
+/* awards */
+$('gen').onclick=()=>{const m=$('machine');m.classList.add('shake');beep(200,.5);later(()=>{m.classList.remove('shake');const[a,b]=pick(C.awards);$('award').innerHTML=`<h2>🏅 ${a}</h2>${b}`;$('gen').textContent='Try again';fx()},1500)};
+/* stars */
+const seen=new Set;C.reasons.forEach(([a,b],i)=>{const s=document.createElement('button');s.className='star';s.textContent='⭐';s.ariaLabel=a;s.onclick=()=>{s.classList.add('seen');seen.add(i);$('reason').innerHTML=`<h2>${a}</h2>${b}`;beep(523+i*80,.4);if(seen.size==C.reasons.length)fx()};$('stars').append(s)});
+$('hide').onclick=()=>{seen.clear();document.querySelectorAll('.star').forEach(s=>s.classList.remove('seen'));$('reason').textContent='Tap a star.'};
+/* letter */
+let text=C.letter;try{text=localStorage.getItem('letter')||text}catch(e){}
+$('edit').value=text;
+function closeLetter(){clearInterval(typing);$('letter').hidden=true;$('env').textContent='💌'}
+$('open').onclick=()=>{closeLetter();$('env').textContent='📨';const l=$('letter');l.hidden=false;l.textContent='';let i=0;const a=[...text];if(!bg)music(true);typing=setInterval(()=>{l.textContent+=a[i++]||'';if(i%40==0)beepless();if(i>=a.length)clearInterval(typing)},40)};
+$('full').onclick=()=>{clearInterval(typing);$('letter').hidden=false;$('letter').textContent=text};
+function store(v){text=v;$('edit').value=v;closeLetter();try{v==C.letter?localStorage.removeItem('letter'):localStorage.setItem('letter',v);$('saved').textContent='Saved in this browser.'}catch(e){$('saved').textContent='Kept until you close the page.'}}
+$('save').onclick=()=>store($('edit').value);$('reset').onclick=()=>store(C.letter);
+/* gift */
+$('gift').onclick=()=>{const g=$('gift');g.classList.add('shake');later(()=>{g.classList.remove('shake');g.innerHTML='✨🧸✨<br><span style="font-size:1.4rem;background:var(--gold);color:#2b1045;padding:4px 12px;border-radius:9px">Happy Birthday '+C.name+'</span>';const f=$('final');f.hidden=false;f.style.whiteSpace='pre-wrap';f.textContent=C.final;fx();fx(true)},1500)};
+/* navigation */
+function go(n){page=Math.max(0,Math.min(S.length-1,n));timers.forEach(clearTimeout);timers=[];stop();closeLetter();$('dark').style.opacity=0;$('machine').classList.remove('shake');$('gift').classList.remove('shake');song.pause();S.forEach((s,i)=>s.classList.toggle('on',i==page));$('dots').innerHTML=S.map((_,i)=>`<i class="${i==page?'on':''}"></i>`).join('');scrollTo(0,0)}
+$('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1);
+$('again').onclick=()=>{$('gift').textContent='🎁';$('final').hidden=true;$('hide').click();$('relight').click();go(0)};
+$('title').onclick=()=>{alertBox(pick(C.random))};
+function alertBox(t){$('title').textContent=t;setTimeout(()=>$('title').textContent='The World of Mayi ❤️',2500);fx()}
+go(0);setTimeout(()=>$('load').remove(),1200);
+</script></body></html>
